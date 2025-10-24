@@ -1,0 +1,13 @@
+[package]
+name = "interpose_malloc"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "interpose_malloc"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+interpose = { version = "0.1", path = "../../interpose" }
+libc = "0.2.177"
+
