@@ -5,9 +5,12 @@ pub use paste as __paste;
 /// 
 /// # Example
 /// ```
+/// // count malloc calls
+/// // call the real malloc function inside
+/// static COUNT: AtomicUsize = AtomicUsize::new(0);
 /// interpose! {
 ///     malloc(size: libc::size_t) -> *mut libc::c_void {
-///         println!("malloc!");
+///         COUNT.fetch_add(1, Ordering::Relaxed);
 ///         let result = real_malloc(size);
 ///         result
 ///     }
